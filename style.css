@@ -1,0 +1,96 @@
+/* Layout Container */
+.datepicker-container {
+  position: relative;
+  width: 280px;
+  font-family: sans-serif;
+  margin: 50px;
+}
+
+/* Input Styles */
+.input-wrapper {
+  display: flex;
+  border: 2px solid #000;
+  height: 40px;
+}
+
+.date-input {
+  flex: 1;
+  border: none;
+  padding: 0 10px;
+  outline: none;
+  font-size: 16px;
+}
+
+.calendar-btn {
+  width: 40px;
+  border-left: 2px solid #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  background: #fff;
+}
+
+/* Logic: Hide the checkbox, use it for toggling */
+.toggle-check {
+  display: none;
+}
+
+/* Absolute Positioned Calendar */
+.calendar-card {
+  position: absolute;
+  top: 45px;
+  left: 0;
+  width: 100%;
+  border: 2px solid #000;
+  background: white;
+  display: none; /* Hidden by default */
+  z-index: 10;
+}
+
+/* Toggle logic: when checkbox is checked, show calendar */
+.toggle-check:checked ~ .calendar-card {
+  display: block;
+}
+
+/* Calendar Header */
+.calendar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px;
+}
+
+.nav-btn {
+  background: none;
+  border: none;
+  font-weight: bold;
+  cursor: pointer;
+  font-size: 18px;
+}
+
+/* Calendar Grid Styling */
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  text-align: center;
+  border-top: 1px solid #000;
+}
+
+.calendar-grid span, .day-name, .calendar-grid div {
+  padding: 8px 0;
+  border-right: 1px solid #eee;
+  border-bottom: 1px solid #eee;
+  font-size: 14px;
+}
+
+.day-name {
+  font-weight: bold;
+  text-transform: lowercase;
+  border-bottom: 2px solid #000;
+}
+
+/* Remove right border on last column */
+.calendar-grid > *:nth-child(7n) {
+  border-right: none;
+}
